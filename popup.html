@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Waves</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Settings gear (shown in form state) -->
+    <div id="settings-icon" class="settings-icon hidden" title="Settings">⚙</div>
+
+    <!-- Loading -->
+    <div id="state-loading" class="state">
+      <div class="spinner"></div>
+      <p>Loading…</p>
+    </div>
+
+    <!-- Login -->
+    <div id="state-login" class="state hidden">
+      <h2>Save with Waves</h2>
+      <p class="subtitle">Log in with your Bluesky account</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-handle">Handle or email</label>
+          <input type="text" id="login-handle" placeholder="you.bsky.social" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">App password <a href="https://bsky.app/settings/app-passwords" target="_blank" class="hint-link">Create one</a></label>
+          <input type="password" id="login-password" placeholder="xxxx-xxxx-xxxx-xxxx" autocomplete="current-password" required>
+        </div>
+        <div id="login-pds-wrap" class="form-group hidden">
+          <label for="login-pds">PDS URL</label>
+          <input type="text" id="login-pds" placeholder="https://bsky.social">
+        </div>
+        <p class="toggle-link"><a id="toggle-pds" href="#">Custom PDS?</a></p>
+        <div id="login-error" class="error-inline hidden"></div>
+        <button type="submit" id="login-submit" class="btn btn-primary btn-full">Log in</button>
+      </form>
+    </div>
+
+    <!-- Settings -->
+    <div id="state-settings" class="state hidden">
+      <h2>Settings</h2>
+      <form id="settings-form">
+        <div class="form-group">
+          <label for="settings-pds">PDS URL</label>
+          <input type="text" id="settings-pds" placeholder="https://bsky.social">
+        </div>
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" id="settings-cancel" class="btn">Cancel</button>
+        </div>
+      </form>
+      <div class="divider"></div>
+      <button id="logout-btn" class="btn btn-danger btn-full">Log out</button>
+    </div>
+
+    <!-- Form -->
+    <div id="state-form" class="state hidden">
+      <div id="preview-wrap" class="preview-wrap hidden">
+        <img id="preview-img" alt="Preview">
+      </div>
+
+      <div id="no-image-wrap" class="hidden">
+        <div class="form-group">
+          <label for="manual-url">Image URL</label>
+          <input type="url" id="manual-url" placeholder="https://…">
+          <button type="button" id="preview-btn" class="btn btn-sm">Preview</button>
+        </div>
+      </div>
+
+      <form id="save-form">
+        <div class="form-group">
+          <label for="artist-input">Artist <span class="optional">optional</span></label>
+          <div class="artist-row">
+            <img class="artist-avatar hidden" id="artist-avatar" src="" alt="">
+            <input type="text" id="artist-input" placeholder="Artist name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="source-input">Source URL <span class="optional">optional</span></label>
+          <input type="url" id="source-input" placeholder="https://…">
+        </div>
+        <div class="form-group">
+          <label for="collection-select">Collection <span class="optional">optional</span></label>
+          <select id="collection-select">
+            <option value="">None</option>
+          </select>
+        </div>
+        <div id="save-error" class="error-inline hidden"></div>
+        <button type="submit" id="save-btn" class="btn btn-primary btn-full">Save to Currents</button>
+      </form>
+    </div>
+
+    <!-- Success -->
+    <div id="state-success" class="state hidden">
+      <div class="success-icon">✓</div>
+      <p class="success-message">Saved!</p>
+      <button id="done-btn" class="btn btn-primary">Done</button>
+    </div>
+
+    <!-- Error -->
+    <div id="state-error" class="state hidden">
+      <div class="error-icon">⚠</div>
+      <p class="error-message" id="global-error-msg"></p>
+      <button id="close-btn" class="btn">Close</button>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
