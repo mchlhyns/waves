@@ -16,6 +16,16 @@ function send(message) {
   });
 }
 
+// Firefox MV3 treats host_permissions as optional (not granted at install), and the
+// background script needs them to fetch image bytes cross-origin. Request them during
+// a user gesture; in Chrome they're granted at install so this resolves silently.
+async function ensureHostPermissions() {
+  try {
+    const ext = typeof browser !== 'undefined' ? browser : chrome;
+    await ext.permissions.request({ origins: ['https://*/*', 'http://*/*'] });
+  } catch {}
+}
+
 // ── State helpers ─────────────────────────────────────────────────────────────
 
 const states = ['loading', 'login', 'settings', 'form', 'success', 'error'];
@@ -152,6 +162,7 @@ document.getElementById('toggle-pds').addEventListener('click', e => {
 
 document.getElementById('login-form').addEventListener('submit', async e => {
   e.preventDefault();
+  ensureHostPermissions();
   const errorEl = document.getElementById('login-error');
   errorEl.classList.add('hidden');
 
@@ -217,6 +228,7 @@ async function loadCollections() {
 
 document.getElementById('save-form').addEventListener('submit', async e => {
   e.preventDefault();
+  await ensureHostPermissions();
   const errorEl = document.getElementById('save-error');
   errorEl.classList.add('hidden');
 

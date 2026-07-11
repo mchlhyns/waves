@@ -162,13 +162,20 @@ async function createCurrentsRecord(blobRef, { artist, sourceUrl, collection }, 
 
 // ── Context menu ─────────────────────────────────────────────────────────────
 
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({
-    id: 'save-to-parker',
-    title: 'Save with Waves',
-    contexts: ['image'],
+function registerContextMenu() {
+  // removeAll first: Firefox event pages don't persist menus across restarts,
+  // and re-creating an existing id throws in both browsers
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: 'save-to-parker',
+      title: 'Save with Waves',
+      contexts: ['image'],
+    });
   });
-});
+}
+
+chrome.runtime.onInstalled.addListener(registerContextMenu);
+chrome.runtime.onStartup.addListener(registerContextMenu);
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId !== 'save-to-parker') return;
