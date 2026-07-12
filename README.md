@@ -9,12 +9,20 @@ Works in Chrome and Firefox from the same codebase — only the manifest differs
 
 ## Build
 
+macOS / Linux:
+
 ```sh
 ./build.sh
 ```
 
+Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
 Produces unpacked extensions in `dist/chrome/` and `dist/firefox/`, plus
-`dist/waves-chrome.zip` and `dist/waves-firefox.zip` for store submission.
+`dist/waves-chrome.zip` and `dist/waves-firefox.zip`.
 
 ## Load for development
 
@@ -23,9 +31,7 @@ select `dist/chrome/` (or the repo root, which uses the Chrome manifest).
 
 **Firefox:** `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" →
 select `dist/firefox/manifest.json`. Temporary add-ons are removed when Firefox
-closes; for a persistent install the zip must be signed via
-[addons.mozilla.org](https://addons.mozilla.org/developers/) (unlisted
-self-distribution works too).
+closes, so you'll need to reload it each session.
 
 Note: Firefox treats host permissions as optional, so the extension asks for
 "Access your data for all websites" on first login/save — this is needed for the
