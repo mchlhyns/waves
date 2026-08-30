@@ -11,7 +11,7 @@ const extractors = {
       if (artistProfileImg?.title) {
         data.artist = artistProfileImg.title;
         const avatarImg = artistProfileImg.querySelector('img[src*="i.pximg.net"]');
-        if (avatarImg?.src) data.avatarUrl = avatarImg.src.replace('https://i.pximg.net', 'https://i.yuki.sh');
+        if (avatarImg?.src) data.avatarUrl = avatarImg.src.replace('https://i.pximg.net', 'https://i.pixiv.cat');
       }
 
       if (!data.artist) {
@@ -23,7 +23,7 @@ const extractors = {
           if (imgWithTitle?.title) {
             data.artist = imgWithTitle.title;
             const avatarImg = link.querySelector('img[src*="i.pximg.net"]');
-            if (avatarImg?.src) data.avatarUrl = avatarImg.src.replace('https://i.pximg.net', 'https://i.yuki.sh');
+            if (avatarImg?.src) data.avatarUrl = avatarImg.src.replace('https://i.pximg.net', 'https://i.pixiv.cat');
             break;
           }
           const divText = link.querySelector('div');

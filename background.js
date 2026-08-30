@@ -79,10 +79,10 @@ async function login(handle, password, pdsUrl) {
 }
 
 async function fetchImageBytes(imageUrl) {
-  // Pixiv images require a Referer header — use the yuki.sh proxy
+  // Pixiv images require a Referer header — use the pixiv.cat proxy
   let fetchUrl = imageUrl;
   if (imageUrl.includes('pximg.net')) {
-    fetchUrl = imageUrl.replace(/https?:\/\/i\.pximg\.net/, 'https://i.yuki.sh');
+    fetchUrl = imageUrl.replace(/https?:\/\/i\.pximg\.net/, 'https://i.pixiv.cat');
   }
 
   const res = await fetch(fetchUrl);

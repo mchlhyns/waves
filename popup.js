@@ -143,7 +143,7 @@ function showPreview(url) {
   // For Pixiv, show via proxy
   let displayUrl = url;
   if (url.includes('pximg.net')) {
-    displayUrl = url.replace(/https?:\/\/i\.pximg\.net/, 'https://i.yuki.sh');
+    displayUrl = url.replace(/https?:\/\/i\.pximg\.net/, 'https://i.pixiv.cat');
   }
 
   img.src = displayUrl;
